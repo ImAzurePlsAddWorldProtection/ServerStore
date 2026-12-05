@@ -6,8 +6,13 @@
   <title>FallenMC Store – Fallen Shards for FallenMC</title>
   <meta name="description" content="Buy Fallen Shards for the FallenMC seasonal Minecraft server. Instant delivery after payment.">
   <meta name="theme-color" content="#E0621A">
+  <link rel="canonical" href="https://server-store-khaki.vercel.app/">
+  <meta property="og:url" content="https://server-store-khaki.vercel.app/">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="FallenMC Store">
   <meta property="og:description" content="Fallen Shards for the FallenMC seasonal Minecraft server.">
+  <meta property="og:image" content="https://server-store-khaki.vercel.app/logo.png">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" href="logo.png"><text y=%22.9em%22 font-size=%2290%22>💎</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,7 +95,7 @@
 
   <footer>
     <p>FallenMC is not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
-    <p>Support: <a href="mailto:support@yourserver.net">support@yourserver.net</a> · <a href="tos.html">Terms of Service</a></p>
+    <p>Support: <a href="mailto:fallenmc.org@gmail.com">fallenmc.org@gmail.com</a> · <a href="tos.html">Terms of Service</a> · <a href="https://discord.gg/t4dGgcwYzq" rel="noopener">Discord</a></p>
   </footer>
 </div>
 
@@ -102,7 +107,7 @@ const SERVERS = {
   java:    { address: "168.119.88.183:7118" },
   bedrock: { address: "168.119.88.183", port: "7119" }
 };
-const DISCORD_URL = "";   // e.g. "https://discord.gg/yourinvite" (empty = button hidden)
+const DISCORD_URL = "https://discord.gg/t4dGgcwYzq";   // empty = button hidden
 
 /* Season timer. Change the numbers, save, done.
    "timezone" is the clock the dates are in (e.g. "UTC", "Europe/Berlin", "Europe/Sofia").
@@ -183,7 +188,7 @@ const join = document.getElementById("join");
 });
 
 const discord = document.getElementById("discord-btn");
-if (DISCORD_URL.startsWith("https://discord.gg/t4dGgcwYzq")) { discord.href = DISCORD_URL; discord.hidden = false; discord.rel = "noopener"; }
+if (DISCORD_URL.startsWith("https://")) { discord.href = DISCORD_URL; discord.hidden = false; discord.rel = "noopener"; }
 
 /* ---------- live server status (hides itself if the lookup fails) ---------- */
 fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(SERVERS.java.address))
