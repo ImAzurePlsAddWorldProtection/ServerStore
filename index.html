@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fln Store – Fln Shards for our Minecraft server</title>
-  <meta name="description" content="Buy Fln Shards for our seasonal Minecraft server. Instant delivery after payment.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💎</text></svg>">
+  <title>FallenMC Store – Fallen Shards for FallenMC</title>
+  <meta name="description" content="Buy Fallen Shards for the FallenMC seasonal Minecraft server. Instant delivery after payment.">
+  <link rel="icon" type="image/png" href="logo.png"><text y=%22.9em%22 font-size=%2290%22>💎</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cinzel:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
 
   <header class="site-header">
-    <a class="brand" href="#top">Fln Store</a>
+    <a class="brand" href="#top"><img src="logo.png" alt="" width="34" height="34">FallenMC</a>
     <nav>
       <a href="#packages">Packages</a>
       <a href="#how">How it works</a>
@@ -27,15 +27,16 @@
   <main id="top">
     <section class="hero">
       <div>
-        <h1>Fln Shards for the new season</h1>
-        <p>Shards are the currency of our server. Buy a package, type your Minecraft username at checkout, and spend them in the in-game <code>/shop</code> menu.</p>
+        <p class="script">Welcome to FallenMC</p>
+        <h1>Fallen Shards for the new season</h1>
+        <p>Fallen Shards are the currency of FallenMC. Buy a package, type your Minecraft username at checkout, and spend them in the in-game <code>/shop</code> menu.</p>
         <div class="ip-row">
           <span class="ip" id="server-ip">play.yourserver.net</span>
           <button class="btn ghost" id="copy-ip" type="button">Copy server IP</button>
           <a class="btn" href="#packages">Choose a package</a>
         </div>
       </div>
-      <div class="shard" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+      <img class="logo-art" src="logo.png" alt="FallenMC logo: a crowned letter F inside a leaf wreath" width="340" height="344">
     </section>
 
     <div class="notice" role="note">
@@ -67,7 +68,7 @@
   </main>
 
   <footer>
-    <p>Fln Store is not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+    <p>FallenMC is not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
     <p>Support: <a href="mailto:support@yourserver.net">support@yourserver.net</a> · <a href="tos.html">Terms of Service</a></p>
   </footer>
 </div>
@@ -82,8 +83,8 @@
 const SERVER_IP = "play.yourserver.net";
 
 const PACKAGES = [
-  { name: "Starter Pack", amount: "300 Fln Shards", price: "€3", note: "A good first top-up for the season.", link: "", featured: false }
-  // { name: "Bigger Pack", amount: "700 Fln Shards", price: "€6", note: "A little extra for the price.", link: "", tag: "Best value" },
+  { name: "Starter Pack", amount: "300 Fallen Shards", price: "€3", note: "A good first top-up for the season.", link: "", featured: false }
+  // { name: "Bigger Pack", amount: "700 Fallen Shards", price: "€6", note: "A little extra for the price.", link: "", tag: "Best value" },
 ];
 
 const list = document.getElementById("package-list");
