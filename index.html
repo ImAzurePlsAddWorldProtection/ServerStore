@@ -3,9 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FallenMC Store – Fallen Shards</title>
+  <title>FallenMC Store – Fallen Shards for FallenMC</title>
   <meta name="description" content="Buy Fallen Shards for the FallenMC seasonal Minecraft server. Instant delivery after payment.">
-  <link rel="icon" type="image/png" href="logo.png"><text y=%22.9em%22 font-size=%2290%🍁22></text></svg>">
+  <meta name="theme-color" content="#E0621A">
+  <meta property="og:title" content="FallenMC Store">
+  <meta property="og:description" content="Fallen Shards for the FallenMC seasonal Minecraft server.">
+  <link rel="icon" type="image/png" href="logo.png"><text y=%22.9em%22 font-size=%2290%22>💎</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cinzel:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -28,27 +31,42 @@
     <section class="hero">
       <div>
         <p class="script">Welcome to FallenMC</p>
-        <h1>Fallen Shards</h1>
+        <h1>Fallen Shards for the new season</h1>
         <p>Fallen Shards are the currency of FallenMC. Buy a package, type your Minecraft username at checkout, and spend them in the in-game <code>/shop</code> menu.</p>
-        <div class="ip-container">
-          <div class="ip-box" onclick="copyToClipboard('168.119.88.183:7118', 'Java IP copied!)">
-            <span>Java IP: <strong>168.119.88.183:7118</strong></span>
-            <small>(Click to copy)</small>
-          </div>
-          <div class="ip-box" onclick="copyToClipboard('168.119.88.183:7119', 'Bedrock IP copied!')">
-            <span>Bedrock: <strong>'168.119.88.183</strong> Port: <strong>7119</strong></span>
-            <small>(Click to copy)</small>
-          </div>
+        <div class="join" id="join" aria-label="Server addresses"></div>
+        <p class="status" id="status" hidden></p>
+        <div class="ip-row">
+          <a class="btn" href="#packages">Choose a package</a>
+          <a class="btn ghost" id="discord-btn" href="#" hidden>Join our Discord</a>
+        </div>
+      </div>
       <img class="logo-art" src="logo.png" alt="FallenMC logo: a crowned letter F inside a leaf wreath" width="340" height="344">
     </section>
 
+    <section id="season" class="season" aria-labelledby="season-title">
+      <p class="eyebrow" id="season-label">Season ends in</p>
+      <h2 id="season-title">Season</h2>
+      <div class="clock" role="timer" aria-live="off">
+        <div><b id="cd-d">0</b><span>days</span></div>
+        <div><b id="cd-h">00</b><span>hours</span></div>
+        <div><b id="cd-m">00</b><span>minutes</span></div>
+        <div><b id="cd-s">00</b><span>seconds</span></div>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="bar-fill"></i></div>
+      <div class="dates">
+        <span>Started<b id="date-start"></b></span>
+        <span>Ends<b id="date-end"></b></span>
+      </div>
+    </section>
+
     <div class="notice" role="note">
-      <strong>Seasonal wipe:</strong> at the end of every season (about 3 to 6 months) shards and gameplay items are reset to zero. Only cosmetics carry over. All sales are final. Please read the <a href="tos.html">Terms of Service</a> before you buy.
+      <strong>Seasonal wipe:</strong> at the end of every season (about 3 to 5 months) shards and gameplay items are reset to zero. Only cosmetics carry over. All sales are final. Please read the <a href="tos.html">Terms of Service</a> before you buy.
     </div>
 
     <section id="packages">
       <h2>Packages</h2>
       <div class="packages" id="package-list"><!-- filled from the PACKAGES list below --></div>
+      <p class="wipe-hint" id="wipe-hint" hidden></p>
     </section>
 
     <section id="how">
@@ -72,21 +90,37 @@
 
   <footer>
     <p>FallenMC is not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
-    <p>Support: <a href="mailto:fallenmc.org@gmail.com">support@yourserver.net</a> · <a href="tos.html">Terms of Service</a></p>
+    <p>Support: <a href="mailto:support@yourserver.net">support@yourserver.net</a> · <a href="tos.html">Terms of Service</a></p>
   </footer>
 </div>
 
 <script>
+/* ==========================================================
+   EDIT HERE: server addresses, Discord and the season dates.
+   ========================================================== */
+const SERVERS = {
+  java:    { address: "168.119.88.183:7118" },
+  bedrock: { address: "168.119.88.183", port: "7119" }
+};
+const DISCORD_URL = "";   // e.g. "https://discord.gg/yourinvite" (empty = button hidden)
+
+/* Season timer. Change the numbers, save, done.
+   "timezone" is the clock the dates are in (e.g. "UTC", "Europe/Berlin", "Europe/Sofia").
+   The countdown ends at the exact same moment for every visitor. */
+const SEASON = {
+  name: "Season 1",
+  timezone: "UTC",
+  start: { day: 1, month: 12, year: 2026, hour: 0, minute: 0 },
+  end:   { day: 1, month: 4,  year: 2027, hour: 0, minute: 0 }
+};
+
 /* ==========================================================
    EDIT HERE: your packages and Stripe Payment Links.
    - Paste each Stripe Payment Link into "link".
    - While link is empty, the button shows "Coming soon".
    - To add a package, copy one block and change it.
    ========================================================== */
-const SERVER_IP = "168.119.88.183:7118";
-const BEDROCK_IP = "168.119.88.183";
-const BEDROCK_PORT = "7119";
-  
+
 const PACKAGES = [
   { name: "Starter Pack", amount: "300 Fallen Shards", price: "€3", note: "A good first top-up for the season.", link: "", featured: false }
   // { name: "Bigger Pack", amount: "700 Fallen Shards", price: "€6", note: "A little extra for the price.", link: "", tag: "Best value" },
@@ -117,13 +151,99 @@ PACKAGES.forEach(p => {
   list.appendChild(card);
 });
 
-function copyToClipboard(text, message){
-  navigator.clipboard.writeText(text).then(() => {
-    alert(message);
-    {).catch(err => {
-        console.error('Could not copy text: ', err);
-    {);
-{
+
+/* ---------- copy buttons ---------- */
+function copyText(text, btn) {
+  const done = () => { const old = btn.dataset.label; btn.textContent = "Copied ✓"; setTimeout(() => btn.textContent = old, 1800); };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done) {
+  const t = document.createElement("textarea");
+  t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+  document.body.appendChild(t); t.select();
+  try { document.execCommand("copy"); done(); } catch (e) {}
+  t.remove();
+}
+const join = document.getElementById("join");
+[
+  ["Java · IP", SERVERS.java.address],
+  ["Bedrock · IP", SERVERS.bedrock.address],
+  ["Bedrock · Port", SERVERS.bedrock.port]
+].forEach(([label, value]) => {
+  const row = document.createElement("div"); row.className = "join-row";
+  row.innerHTML = '<span class="join-label"></span><code></code><button class="btn ghost" type="button">Copy</button>';
+  row.querySelector(".join-label").textContent = label;
+  row.querySelector("code").textContent = value;
+  const b = row.querySelector("button");
+  b.dataset.label = "Copy"; b.setAttribute("aria-label", "Copy " + label);
+  b.addEventListener("click", () => copyText(value, b));
+  join.appendChild(row);
+});
+
+const discord = document.getElementById("discord-btn");
+if (DISCORD_URL.startsWith("https://")) { discord.href = DISCORD_URL; discord.hidden = false; discord.rel = "noopener"; }
+
+/* ---------- live server status (hides itself if the lookup fails) ---------- */
+fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(SERVERS.java.address))
+  .then(r => r.json())
+  .then(d => {
+    const el = document.getElementById("status");
+    el.hidden = false;
+    if (d && d.online) {
+      el.className = "status on";
+      el.textContent = "Online" + (d.players && d.players.max ? " · " + d.players.online + "/" + d.players.max + " players" : "");
+    } else { el.className = "status off"; el.textContent = "Offline right now"; }
+  }).catch(() => {});
+
+/* ---------- season countdown ---------- */
+function zonedToUtc(p, tz) {
+  const guess = Date.UTC(p.year, p.month - 1, p.day, p.hour || 0, p.minute || 0);
+  const offset = t => {
+    const o = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" })
+      .formatToParts(new Date(t)).forEach(x => o[x.type] = +x.value);
+    return Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute, o.second) - t;
+  };
+  let t = guess - offset(guess);
+  return guess - offset(t);
+}
+let tz = SEASON.timezone;
+try { new Intl.DateTimeFormat("en", { timeZone: tz }); } catch (e) { tz = "UTC"; }
+const startMs = zonedToUtc(SEASON.start, tz), endMs = zonedToUtc(SEASON.end, tz);
+const fmt = ms => new Date(ms).toLocaleString("en-GB", { timeZone: tz, day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " (" + tz + ")";
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+
+if (!(endMs > startMs)) {
+  $("season").hidden = true; console.error("SEASON: the end date must be after the start date.");
+} else {
+  $("season-title").textContent = SEASON.name;
+  $("date-start").textContent = fmt(startMs);
+  $("date-end").textContent = fmt(endMs);
+  const tick = () => {
+    const now = Date.now();
+    let target = endMs, label = SEASON.name + " ends in", pct = 100;
+    if (now < startMs) { target = startMs; label = SEASON.name + " starts in"; pct = 0; }
+    else if (now < endMs) { pct = (now - startMs) / (endMs - startMs) * 100; }
+    else { label = SEASON.name + " has ended. The next season is coming soon"; }
+    const diff = Math.max(0, target - now), s = Math.floor(diff / 1000);
+    $("season-label").textContent = label;
+    $("cd-d").textContent = Math.floor(s / 86400);
+    $("cd-h").textContent = pad(Math.floor(s % 86400 / 3600));
+    $("cd-m").textContent = pad(Math.floor(s % 3600 / 60));
+    $("cd-s").textContent = pad(s % 60);
+    $("bar-fill").style.width = pct.toFixed(2) + "%";
+    const hint = $("wipe-hint");
+    if (now < endMs) {
+      const days = Math.ceil((endMs - now) / 86400000);
+      hint.textContent = "Heads up: Fallen Shards and gameplay items are wiped when the season ends, in " + days + (days === 1 ? " day." : " days.");
+      hint.hidden = false;
+    } else hint.hidden = true;
+  };
+  tick(); setInterval(tick, 1000);
+}
 </script>
 </body>
 </html>
