@@ -117,13 +117,13 @@ PACKAGES.forEach(p => {
   list.appendChild(card);
 });
 
-document.getElementById("server-ip").textContent = SERVER_IP;
-document.getElementById("copy-ip").addEventListener("click", e => {
-  const b = e.currentTarget;
-  navigator.clipboard.writeText(SERVER_IP).then(() => {
-    b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy server IP", 1800);
-  }).catch(() => { b.textContent = SERVER_IP; });
-});
+function copyToClipboard(text, message){
+  navigator.clipboard.writeText(text).then(() => {
+    alert(message);
+    {).catch(err => {
+        console.error('Could not copy text: ', err);
+    {);
+{
 </script>
 </body>
 </html>
