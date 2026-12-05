@@ -183,7 +183,7 @@ const join = document.getElementById("join");
 });
 
 const discord = document.getElementById("discord-btn");
-if (DISCORD_URL.startsWith("https://")) { discord.href = DISCORD_URL; discord.hidden = false; discord.rel = "noopener"; }
+if (DISCORD_URL.startsWith("https://discord.gg/t4dGgcwYzq")) { discord.href = DISCORD_URL; discord.hidden = false; discord.rel = "noopener"; }
 
 /* ---------- live server status (hides itself if the lookup fails) ---------- */
 fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(SERVERS.java.address))
