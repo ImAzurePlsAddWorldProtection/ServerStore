@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fln Store – Fln Shards for our Minecraft server</title>
+  <meta name="description" content="Buy Fln Shards for our seasonal Minecraft server. Instant delivery after payment.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💎</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-header">
+    <a class="brand" href="#top">Fln Store</a>
+    <nav>
+      <a href="#packages">Packages</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="tos.html">Terms</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <h1>Fln Shards for the new season</h1>
+        <p>Shards are the currency of our server. Buy a package, type your Minecraft username at checkout, and spend them in the in-game <code>/shop</code> menu.</p>
+        <div class="ip-row">
+          <span class="ip" id="server-ip">play.yourserver.net</span>
+          <button class="btn ghost" id="copy-ip" type="button">Copy server IP</button>
+          <a class="btn" href="#packages">Choose a package</a>
+        </div>
+      </div>
+      <div class="shard" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+    </section>
+
+    <div class="notice" role="note">
+      <strong>Seasonal wipe:</strong> at the end of every season (about 3 to 5 months) shards and gameplay items are reset to zero. Only cosmetics carry over. All sales are final. Please read the <a href="tos.html">Terms of Service</a> before you buy.
+    </div>
+
+    <section id="packages">
+      <h2>Packages</h2>
+      <div class="packages" id="package-list"><!-- filled from the PACKAGES list below --></div>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Pick a package</h3>Press Buy on the package you want. You go to a secure Stripe checkout page.</li>
+        <li><h3>Enter your username</h3>Type your Minecraft username exactly as it appears in-game and tick the box to accept the Terms.</li>
+        <li><h3>Get your shards</h3>After payment, shards are added to your account and you can open <code>/shop</code> in-game.</li>
+      </ol>
+    </section>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <details><summary>What happens if I mistype my username?</summary><p>The shards go to the name you entered. Check it carefully before paying. If you made a mistake, contact us right away at the email in the footer.</p></details>
+      <details><summary>What carries over to the next season?</summary><p>Only cosmetics such as wearables and plushies. Shards, enchants, commands and power upgrades are wiped at the end of each season.</p></details>
+      <details><summary>Can I get a refund?</summary><p>No. Shards are delivered instantly, so all sales are final. See section 3 of the <a href="tos.html">Terms</a> for details.</p></details>
+      <details><summary>How do I pay?</summary><p>Payments are handled by Stripe. We never see or store your card details.</p></details>
+      <details><summary>How long does delivery take?</summary><p>Usually within a minute. If your shards have not arrived after 15 minutes, contact us with your username and payment receipt.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <p>Fln Store is not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+    <p>Support: <a href="mailto:support@yourserver.net">support@yourserver.net</a> · <a href="tos.html">Terms of Service</a></p>
+  </footer>
+</div>
+
+<script>
+/* ==========================================================
+   EDIT HERE: your packages and Stripe Payment Links.
+   - Paste each Stripe Payment Link into "link".
+   - While link is empty, the button shows "Coming soon".
+   - To add a package, copy one block and change it.
+   ========================================================== */
+const SERVER_IP = "play.yourserver.net";
+
+const PACKAGES = [
+  { name: "Starter Pack", amount: "300 Fln Shards", price: "€3", note: "A good first top-up for the season.", link: "", featured: false }
+  // { name: "Bigger Pack", amount: "700 Fln Shards", price: "€6", note: "A little extra for the price.", link: "", tag: "Best value" },
+];
+
+const list = document.getElementById("package-list");
+PACKAGES.forEach(p => {
+  const card = document.createElement("article");
+  card.className = "pkg" + (p.featured ? " featured" : "");
+  const ready = p.link && p.link.startsWith("https://");
+  card.innerHTML =
+    (p.tag ? '<span class="tag"></span>' : "") +
+    '<h3></h3><div class="amount"></div><div class="price"></div><p></p>' +
+    '<a class="btn"></a>';
+  if (p.tag) card.querySelector(".tag").textContent = p.tag;
+  card.querySelector("h3").textContent = p.name;
+  card.querySelector(".amount").textContent = p.amount;
+  card.querySelector(".price").textContent = p.price;
+  card.querySelector("p").textContent = p.note;
+  const btn = card.querySelector(".btn");
+  if (ready) {
+    btn.href = p.link; btn.textContent = "Buy for " + p.price;
+    btn.rel = "noopener";
+  } else {
+    btn.href = "#packages"; btn.textContent = "Coming soon";
+    btn.setAttribute("aria-disabled", "true");
+  }
+  list.appendChild(card);
+});
+
+document.getElementById("server-ip").textContent = SERVER_IP;
+document.getElementById("copy-ip").addEventListener("click", e => {
+  const b = e.currentTarget;
+  navigator.clipboard.writeText(SERVER_IP).then(() => {
+    b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy server IP", 1800);
+  }).catch(() => { b.textContent = SERVER_IP; });
+});
+</script>
+</body>
+</html>
