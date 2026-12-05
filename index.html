@@ -30,12 +30,15 @@
         <p class="script">Welcome to FallenMC</p>
         <h1>Fallen Shards</h1>
         <p>Fallen Shards are the currency of FallenMC. Buy a package, type your Minecraft username at checkout, and spend them in the in-game <code>/shop</code> menu.</p>
-        <div class="ip-row">
-          <span class="ip" id="server-ip">play.yourserver.net</span>
-          <button class="btn ghost" id="copy-ip" type="button">Copy server IP</button>
-          <a class="btn" href="#packages">Choose a package</a>
-        </div>
-      </div>
+        <div class="ip-container">
+          <div class="ip-box" onclick="copyToClipboard('168.119.88.183:7118', 'Java IP copied!)">
+            <span>Java IP: <strong>168.119.88.183:7118</strong></span>
+            <small>(Click to copy)</small>
+          </div>
+          <div class="ip-box" onclick="copyToClipboard('168.119.88.183:7119', 'Bedrock IP copied!')">
+            <span>Bedrock: <strong>'168.119.88.183</strong> Port: <strong>7119</strong></span>
+            <small>(Click to copy)</small>
+          </div>
       <img class="logo-art" src="logo.png" alt="FallenMC logo: a crowned letter F inside a leaf wreath" width="340" height="344">
     </section>
 
