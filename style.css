@@ -127,3 +127,5 @@ footer p{margin:.3rem 0}
   .join-row{grid-template-columns:1fr auto;gap:.2rem .75rem}
   .join-label{grid-column:1/-1}
 }
+
+.pkg .per{color:var(--muted);font-size:.9rem;margin:-.4rem 0 .75rem}

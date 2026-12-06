@@ -37,7 +37,7 @@
       <div>
         <p class="script">Welcome to FallenMC</p>
         <h1>Fallen Shards</h1>
-        <p>Fallen Shards are the paid currency of FallenMC. Buy a package, type your Minecraft username at checkout, and spend them in the in-game <code>/shop</code> menu.</p>
+        <p>Fallen Shards are the currency of FallenMC. Buy a package, type your Minecraft username at checkout, and spend them in the in-game <code>/shop</code> menu.</p>
         <div class="join" id="join" aria-label="Server addresses"></div>
         <p class="status" id="status" hidden></p>
         <div class="ip-row">
@@ -78,14 +78,14 @@
       <h2>How it works</h2>
       <ol class="steps">
         <li><h3>Pick a package</h3>Press Buy on the package you want. You go to a secure Stripe checkout page.</li>
-        <li><h3>Enter your username</h3>Type your Minecraft username exactly as it appears in-game and tick the box to accept the Terms.</li>
+        <li><h3>Enter your username</h3>Java: your exact username. Bedrock: your gamertag as shown in-game, with no dot in front. Then tick the box to accept the Terms.</li>
         <li><h3>Get your shards</h3>After payment, shards are added to your account and you can open <code>/shop</code> in-game.</li>
       </ol>
     </section>
 
     <section id="faq">
       <h2>Questions</h2>
-      <details><summary>What happens if I mistype my username?</summary><p>The shards go to the name you entered. Check it carefully before paying. If you made a mistake, contact us right away at the email in the footer.</p></details>
+      <details><summary>What happens if I mistype my username?</summary><p>The shards go to the name you entered. Check it carefully before paying. Bedrock players do not need a dot or any prefix. If you made a mistake, contact us right away at the email in the footer.</p></details>
       <details><summary>What carries over to the next season?</summary><p>Only cosmetics such as wearables and plushies. Shards, enchants, commands and power upgrades are wiped at the end of each season.</p></details>
       <details><summary>Can I get a refund?</summary><p>No. Shards are delivered instantly, so all sales are final. See section 3 of the <a href="tos.html">Terms</a> for details.</p></details>
       <details><summary>How do I pay?</summary><p>Payments are handled by Stripe. We never see or store your card details.</p></details>
@@ -127,8 +127,12 @@ const SEASON = {
    ========================================================== */
 
 const PACKAGES = [
-  { name: "Starter Pack", amount: "300 Fallen Shards", price: "€3", note: "A good first top-up for the season.", link: "", featured: false }
-  // { name: "Bigger Pack", amount: "700 Fallen Shards", price: "€6", note: "A little extra for the price.", link: "", tag: "Best value" },
+  // id = a short name the server uses; eur = price in euro; link = Stripe Payment Link (empty = "Coming soon")
+  { id: "ember",        name: "Ember",        shards: 10,  eur: 3.80,  note: "A small first top-up.",                           link: "" },
+  { id: "blaze",        name: "Blaze",        shards: 20,  eur: 5.80,  note: "Save €1.80 compared to 2 × Ember.",              link: "" },
+  { id: "magma",        name: "Magma",        shards: 40,  eur: 10.80, note: "Save €0.80 compared to 2 × Blaze.",              link: "" },
+  { id: "abyssal",      name: "Abyssal",      shards: 60,  eur: 13.80, note: "Save €2.80 compared to Magma + Blaze.",          link: "", tag: "Popular" },
+  { id: "fallenknight", name: "FallenKnight", shards: 100, eur: 18.80, note: "Save €5.80 compared to Abyssal + Magma.",        link: "", tag: "Best value", featured: true }
 ];
 
 const list = document.getElementById("package-list");
@@ -138,16 +142,18 @@ PACKAGES.forEach(p => {
   const ready = p.link && p.link.startsWith("https://");
   card.innerHTML =
     (p.tag ? '<span class="tag"></span>' : "") +
-    '<h3></h3><div class="amount"></div><div class="price"></div><p></p>' +
+    '<h3></h3><div class="amount"></div><div class="price"></div><div class="per"></div><p></p>' +
     '<a class="btn"></a>';
   if (p.tag) card.querySelector(".tag").textContent = p.tag;
   card.querySelector("h3").textContent = p.name;
-  card.querySelector(".amount").textContent = p.amount;
-  card.querySelector(".price").textContent = p.price;
+  const priceText = "€" + p.eur.toFixed(2);
+  card.querySelector(".amount").textContent = p.shards + " Fallen Shards";
+  card.querySelector(".price").textContent = priceText;
+  card.querySelector(".per").textContent = "€" + (p.eur / p.shards).toFixed(2) + " per shard";
   card.querySelector("p").textContent = p.note;
   const btn = card.querySelector(".btn");
   if (ready) {
-    btn.href = p.link; btn.textContent = "Buy for " + p.price;
+    btn.href = p.link; btn.textContent = "Buy for " + priceText;
     btn.rel = "noopener";
   } else {
     btn.href = "#packages"; btn.textContent = "Coming soon";
