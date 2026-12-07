@@ -11,20 +11,19 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="FallenMC Store">
   <meta property="og:description" content="Fallen Shards for the FallenMC seasonal Minecraft server.">
-  <meta property="og:image" content="https://server-store-khaki.vercel.app/logo-winter.png">
+  <meta property="og:image" content="https://server-store-khaki.vercel.app/logo.png">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/png" href="logo-winter.png">
+  <link rel="icon" type="image/png" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cinzel:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="winter.css">
 </head>
 <body>
 <div class="wrap">
 
-  <header class="site-header">
-    <a class="brand" href="#top"><img src="logo-winter.png" alt="" width="34" height="34">FallenMC</a>
+  <header class="site-header stack">
+    <a class="brand" href="#top"><img src="logo.png" alt="" width="34" height="34">FallenMC</a>
     <nav>
       <a href="#packages">Packages</a>
       <a href="#how">How it works</a>
@@ -47,7 +46,7 @@
           <a class="btn ghost" id="discord-btn" href="#" hidden>Join our Discord</a>
         </div>
       </div>
-      <img class="logo-art" src="logo-winter.png" alt="FallenMC logo: a crowned letter F inside a leaf wreath, dusted with snow" width="340" height="344">
+      <img class="logo-art" src="logo.png" alt="FallenMC logo: a crowned letter F inside a leaf wreath" width="340" height="344">
     </section>
 
     <section id="season" class="season" aria-labelledby="season-title">
@@ -149,7 +148,10 @@ PACKAGES.forEach(p => {
   if (p.tag) card.querySelector(".tag").textContent = p.tag;
   card.querySelector("h3").textContent = p.name;
   const priceText = "€" + p.eur.toFixed(2);
-  card.querySelector(".amount").textContent = p.shards + " Fallen Shards";
+  const amt = card.querySelector(".amount");
+  const n = document.createElement("span"); n.className = "n"; n.textContent = p.shards;
+  const u = document.createElement("span"); u.className = "u"; u.textContent = "Fallen Shards";
+  amt.append(n, u);
   card.querySelector(".price").textContent = priceText;
   card.querySelector(".per").textContent = "€" + (p.eur / p.shards).toFixed(2) + " per shard";
   card.querySelector("p").textContent = p.note;
@@ -258,6 +260,5 @@ if (!(endMs > startMs)) {
   tick(); setInterval(tick, 1000);
 }
 </script>
-<script src="winter.js" defer></script>
 </body>
 </html>
