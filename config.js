@@ -10,7 +10,7 @@ window.FALLEN = {
   SERVER: {
     host: "fallen.shockbyte.cc",   // the address players type
     javaPort: 7118,                 // Java Edition port (used for the live status)
-    javaShowPort: true,             // false = show just "fallen.shockbyte.cc" (works thanks to the SRV record)
+    javaShowPort: false,            // false = show just "fallen.shockbyte.cc" (works thanks to the SRV record)
     bedrockPort: 7119,              // Bedrock Edition: address + this port
     liveStatus: true                // show "Online · 3/53 players" (via api.mcsrvstat.us), hides itself if the lookup fails
   },
@@ -38,7 +38,6 @@ window.FALLEN = {
      test: true = test pack: left out of the planner and the "Save X%" math     */
   CURRENCY: "€",
   PACKAGES: [
-    { id: "test",         name: "Test pack",    shards: 1,   eur: 0.80,  note: "Only for testing the checkout and delivery.", link: "https://buy.stripe.com/eVq4gBgNhgMA1UCev59bO05", tag: "Test", test: true },
     { id: "ember",        name: "Ember",        shards: 10,  eur: 3.80,  note: "A small first top-up.",                   link: "https://buy.stripe.com/5kQdRbgNhcwkczgfz99bO02" },
     { id: "blaze",        name: "Blaze",        shards: 20,  eur: 5.80,  note: "Save €1.80 compared to 2 × Ember.",      link: "https://buy.stripe.com/eVq6oJ9kP2VK0Qy72D9bO04" },
     { id: "magma",        name: "Magma",        shards: 40,  eur: 10.80, note: "Save €0.80 compared to 2 × Blaze.",      link: "https://buy.stripe.com/bJedRbgNh2VK1UC2Mn9bO03" },
