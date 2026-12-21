@@ -1,69 +1,72 @@
 /* ==========================================================
-   FallenMC winter / Christmas effects
-   - falling snow (dots + snowflakes, different sizes)
-   - twinkling lights, snowy ground, "Christmas in X days" pill
-   - small snow on/off button (remembers the choice)
-   Remove the <script src="winter.js"> line to switch it all off.
+   FallenMC Christmas effects
+   - falling snow (dots + snowflakes, different sizes), on/off
+     button in the header that remembers the choice
+   - lights garland at the top, snowy ground above the footer
+   - greeting pill: "Christmas in X days", "Merry Christmas!",
+     "New Year in X days", "Happy New Year!"
    ========================================================== */
 (function () {
   "use strict";
+  var D = document;
 
-  var SNOWFLAKE_PATH = "M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5l-2.2-2M12 5l2.2-2M12 19l-2.2 2M12 19l2.2 2" +
-                       "M5.8 8.6L3.4 9.2M5.8 8.6L5.1 6.2M18.2 15.4l2.4-.6M18.2 15.4l.7 2.4" +
-                       "M5.8 15.4l-2.4-.6M5.8 15.4l-.7 2.4M18.2 8.6l2.4.6M18.2 8.6l.7-2.4";
-  function flakeIcon() {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="' + SNOWFLAKE_PATH + '"/></svg>';
-  }
-
-  /* ---------- decorations (lights + ground) ---------- */
+  /* ---------- decorations ---------- */
   function addDecor() {
-    var lights = document.createElement("div");
-    lights.className = "xmas-lights";
-    lights.setAttribute("aria-hidden", "true");
-    document.body.insertBefore(lights, document.body.firstChild);
-
-    var ground = document.createElement("div");
-    ground.className = "xmas-ground";
-    ground.setAttribute("aria-hidden", "true");
-    document.body.appendChild(ground);
+    var host = D.querySelector(".hero") || D.querySelector("main");
+    if (host && !D.querySelector(".xmas-lights")) {
+      var lights = D.createElement("div");
+      lights.className = "xmas-lights";
+      lights.setAttribute("aria-hidden", "true");
+      host.insertBefore(lights, host.firstChild);
+    }
+    var footer = D.querySelector(".site-footer");
+    if (footer && !D.querySelector(".xmas-ground")) {
+      var ground = D.createElement("div");
+      ground.className = "xmas-ground";
+      ground.setAttribute("aria-hidden", "true");
+      footer.parentNode.insertBefore(ground, footer.nextSibling); // snowy hills close the page
+    }
   }
 
-  /* ---------- Christmas countdown pill (home page only) ---------- */
+  /* ---------- greeting pill (home page only) ---------- */
+  function greeting(now) {
+    var y = now.getFullYear(), today = new Date(y, now.getMonth(), now.getDate());
+    var day = 864e5;
+    var xmas = new Date(y, 11, 25), newYear = new Date(y + 1, 0, 1);
+    var toXmas = Math.round((xmas - today) / day), toNY = Math.round((newYear - today) / day);
+    if (now.getMonth() === 0 && now.getDate() === 1) return "Happy New Year!";
+    if (toXmas > 1 && toXmas <= 60) return "Christmas in " + toXmas + " days";
+    if (toXmas === 1) return "Christmas is tomorrow";
+    if (toXmas === 0) return "Merry Christmas!";
+    if (toXmas < 0 && toNY > 1) return "New Year in " + toNY + " days";
+    if (toNY === 1) return "Happy New Year's Eve!";
+    return "";
+  }
   function addPill() {
-    var script = document.querySelector(".script");
-    if (!script) return;
-    var now = new Date();
-    var xmas = new Date(now.getFullYear(), 11, 25);
-    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var days = Math.round((xmas - today) / 86400000);
-    var text;
-    if (days > 1) text = "Christmas in " + days + " days";
-    else if (days === 1) text = "Christmas is tomorrow";
-    else if (days === 0) text = "Merry Christmas!";
-    else return;
-    var pill = document.createElement("div");
-    pill.className = "xmas-pill";
-    pill.innerHTML = flakeIcon() + "<span></span>";
-    pill.lastChild.textContent = text;
-    script.parentNode.insertBefore(pill, script);
+    var pill = D.getElementById("xmas-pill");
+    if (!pill) return;
+    var text = greeting(new Date());
+    if (!text) return;
+    pill.querySelector("span").textContent = text;
+    pill.hidden = false;
   }
 
   /* ---------- falling snow ---------- */
   var KEY = "fmc-snow";
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function readPref() {
-    try { var v = localStorage.getItem(KEY); if (v === "on" || v === "off") return v === "on"; } catch (e) {}
+    try { var v = localStorage.getItem(KEY); if (v === "on" || v === "off") return v === "on"; } catch (e) { /* ignore */ }
     return !reduce; // people who asked for less motion get snow off until they press the button
   }
-  function savePref(on) { try { localStorage.setItem(KEY, on ? "on" : "off"); } catch (e) {} }
+  function savePref(on) { try { localStorage.setItem(KEY, on ? "on" : "off"); } catch (e) { /* ignore */ } }
 
   var canvas, ctx, dpr = 1, W = 0, H = 0, flakes = [], sprites = null;
-  var running = false, last = 0, rafId = 0, enabled = false;
+  var running = false, last = 0, rafId = 0, enabled = false, toggle;
 
   function makeSprite(kind, size, color) {
     var pad = Math.ceil(size * 0.6) + 3;
     var side = Math.ceil((size + pad * 2) * dpr);
-    var c = document.createElement("canvas");
+    var c = D.createElement("canvas");
     c.width = c.height = side;
     var g = c.getContext("2d");
     var cx = side / 2, r = (size / 2) * dpr;
@@ -135,8 +138,8 @@
 
   function targetCount() {
     var n = Math.round((W * H) / 15000);
-    var max = W < 640 ? 55 : 115;
-    return Math.max(34, Math.min(max, n));
+    var max = W < 640 ? 50 : 110;
+    return Math.max(30, Math.min(max, n));
   }
 
   function resize() {
@@ -147,7 +150,6 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     buildSprites();
     var want = targetCount();
-    // keep the existing flakes, but re-point them at the new sprite set
     var old = flakes; flakes = [];
     for (var i = 0; i < want; i++) {
       var f = makeFlake(true);
@@ -162,6 +164,7 @@
     var wind = Math.sin(t * 0.00018) * 14 + 5; // slow gust, drifts all flakes together
     var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016;
     last = t;
+    var light = D.documentElement.dataset.theme === "light";
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
       if (running) {
@@ -171,7 +174,7 @@
         if (f.y > H + 30) { var nf = makeFlake(false); nf.x = rnd(-20, W + 20); flakes[i] = f = nf; }
         if (f.x < -40) f.x = W + 30; else if (f.x > W + 40) f.x = -30;
       }
-      ctx.globalAlpha = f.alpha;
+      ctx.globalAlpha = light ? Math.min(1, f.alpha + 0.1) : f.alpha;
       if (f.rotV) {
         ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot);
         ctx.drawImage(f.spr.img, -f.spr.w / 2, -f.spr.h / 2, f.spr.w, f.spr.h);
@@ -188,50 +191,40 @@
     draw(t);
     rafId = requestAnimationFrame(frame);
   }
-  function start() {
-    if (running) return;
-    running = true; last = 0;
-    rafId = requestAnimationFrame(frame);
-  }
-  function stop() {
-    running = false; cancelAnimationFrame(rafId);
-  }
+  function start() { if (running) return; running = true; last = 0; rafId = requestAnimationFrame(frame); }
+  function stop() { running = false; cancelAnimationFrame(rafId); }
   function setSnow(on, save) {
     enabled = on;
     canvas.style.display = on ? "block" : "none";
-    toggle.setAttribute("aria-pressed", on ? "true" : "false");
-    toggle.title = on ? "Turn snow off" : "Turn snow on";
-    if (on && !document.hidden) start(); else stop();
+    if (toggle) {
+      toggle.setAttribute("aria-pressed", on ? "true" : "false");
+      toggle.title = on ? "Turn snow off" : "Turn snow on";
+    }
+    if (on && !D.hidden) start(); else stop();
     if (save) savePref(on);
   }
 
-  var toggle;
   function initSnow() {
-    canvas = document.createElement("canvas");
+    canvas = D.createElement("canvas");
     canvas.id = "snow-canvas";
     canvas.setAttribute("aria-hidden", "true");
-    document.body.appendChild(canvas);
+    D.body.appendChild(canvas);
     ctx = canvas.getContext("2d");
     if (!ctx) return;
-
-    toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "snow-toggle";
-    toggle.setAttribute("aria-label", "Falling snow");
-    toggle.innerHTML = flakeIcon();
-    toggle.addEventListener("click", function () { setSnow(!enabled, true); });
-    document.body.appendChild(toggle);
-
+    toggle = D.getElementById("snow-btn");
+    if (toggle) toggle.addEventListener("click", function () {
+      setSnow(!enabled, true);
+      var ui = window.FALLEN_UI;
+      if (ui && ui.toast) ui.toast(enabled ? "Snow is on" : "Snow is off");
+    });
     resize();
     var timer;
     window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(resize, 160); });
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) stop(); else if (enabled) start();
-    });
+    D.addEventListener("visibilitychange", function () { if (D.hidden) stop(); else if (enabled) start(); });
     setSnow(readPref(), false);
   }
 
   function init() { addDecor(); addPill(); initSnow(); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init);
   else init();
 })();

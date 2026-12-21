@@ -2,40 +2,86 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Privacy Policy – FallenMC Store</title>
+  <meta name="theme-color" content="#0b1530">
+  <link rel="icon" type="image/png" href="logo-winter-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cinzel:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+  <script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("fmc-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.dataset.theme=t;}catch(e){d.dataset.theme="dark";}})();</script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="winter.css">
 </head>
-<body>
-<div class="wrap">
-  <header class="site-header">
-    <a class="brand" href="index.html"><img src="logo-winter-icon.png" alt="" width="34" height="34">FallenMC</a>
-    <nav><a href="index.html">Back to store</a></nav>
-  </header>
+<body class="legal-page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="shard-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD27A"/><stop offset=".45" stop-color="#FF8A2B"/><stop offset="1" stop-color="#C4400A"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-shard" viewBox="0 0 24 24"><path fill="url(#shard-g)" d="M12 1.5 18.6 8 15 22.5H9L5.4 8z"/><path fill="#fff" opacity=".35" d="M12 1.5 9 8h6z"/><path fill="none" stroke="#7A2A04" stroke-opacity=".45" stroke-width=".8" d="M5.4 8h13.2M9 8l3 14.5L15 8M12 1.5 9 8M12 1.5 15 8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-devices" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6M9 14v4"/><rect x="17" y="8" width="5" height="12" rx="1.2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M1.5 21v-1.5A4.5 4.5 0 0 1 6 15h6a4.5 4.5 0 0 1 4.5 4.5V21M16 3.3a4 4 0 0 1 0 7.4M22.5 21v-1.5a4.5 4.5 0 0 0-3.3-4.3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5z"/><circle cx="8.5" cy="11.5" r="1" fill="currentColor"/><circle cx="12.5" cy="11.5" r="1" fill="currentColor"/><circle cx="16.5" cy="11.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18 2 7l5.5 4L12 4l4.5 7L22 7l-1 11z"/><path d="M3 21h18" stroke-linecap="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="m12 6 1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 8.3l2-.3z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 7h14l1 14H4z"/><path d="M9 10V6a3 3 0 0 1 6 0v4" stroke-linecap="round"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4.5" rx="1"/><path d="M5 12.5V21h14v-8.5M12 8v13M12 8S10.5 3 7.8 3.6C5.4 4.1 6.4 8 12 8zm0 0s1.5-5 4.2-4.4C18.6 4.1 17.6 8 12 8z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2.5 12.5V2.5h10l8.1 8.1a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M12 5 9.8 3M12 5l2.2-2M12 19l-2.2 2M12 19l2.2 2M5.8 8.6l-2.4.6M5.8 8.6l-.7-2.4M18.2 15.4l2.4-.6M18.2 15.4l.7 2.4M5.8 15.4l-2.4-.6M5.8 15.4l-.7 2.4M18.2 8.6l2.4.6M18.2 8.6l.7-2.4"/></symbol>
+</svg>
+<header class="site-header solid" id="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="FallenMC store"><img src="logo-winter-icon.png" alt="" width="38" height="38"><span>FallenMC</span></a>
+    <div class="header-tools" style="margin-left:auto">
+      <button class="icon-btn" id="snow-btn" type="button" aria-label="Falling snow" aria-pressed="true" title="Snow on / off"><svg class="ic"><use href="#i-snow"/></svg></button>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch light or dark mode" title="Light / dark">
+        <svg class="ic ic-sun"><use href="#i-sun"/></svg><svg class="ic ic-moon"><use href="#i-moon"/></svg>
+      </button>
+      <a class="btn btn-sm" href="index.html#packages">Back to store</a>
+    </div>
+  </div>
+</header>
 
-  <main class="legal">
-    <h1 style="font-size:clamp(2rem,5vw,3rem)">Privacy Policy</h1>
+<main>
+  <div class="wrap">
+    <article class="legal">
+    <h1>Privacy Policy</h1>
     <p class="meta">Last updated: 6 December 2026. Operator: FallenMC Owner, Europe. Contact: <a href="mailto:fallenmc.org@gmail.com">fallenmc.org@gmail.com</a></p>
+    <nav class="legal-toc" aria-label="Sections"><a class="chip" href="#what-we-collect">What we collect</a><a class="chip" href="#payments">Payments</a><a class="chip" href="#why-we-use-it">Why we use it</a><a class="chip" href="#who-sees-it">Who sees it</a><a class="chip" href="#how-long-we-keep-it">How long we keep it</a><a class="chip" href="#your-rights">Your rights</a><a class="chip" href="#cookies">Cookies</a><a class="chip" href="#contact">Contact</a></nav>
     <p>This page explains what information the FallenMC store and server use when you buy Fallen Shards.</p>
 
-    <h2>1. What we collect</h2>
+    <h2 id="what-we-collect">1. What we collect</h2>
     <ul>
       <li><strong>At checkout:</strong> the Minecraft username and platform (Java or Bedrock) you type in, and your acceptance of our Terms of Service.</li>
       <li><strong>Order records:</strong> the package you bought, the amount, the time, the delivery status and the payment reference from Stripe.</li>
       <li><strong>On the server:</strong> your Minecraft username, UUID, shard balance and purchase history, which the server needs to run.</li>
     </ul>
 
-    <h2>2. Payments</h2>
-    <p>Payments are handled by Stripe. Your card details, billing details and email address are entered on Stripe's checkout page and processed by Stripe under <a href="https://stripe.com/privacy" rel="noopener">its privacy policy</a>. We never see or store your card number.</p>
+    <h2 id="payments">2. Payments</h2>
+    <p>Payments are handled by Stripe. Your card details, billing details and email address are entered on Stripe's checkout page and processed by Stripe under <a href="https://stripe.com/privacy" rel="noopener" target="_blank">its privacy policy</a>. We never see or store your card number.</p>
 
-    <h2>3. Why we use it</h2>
+    <h2 id="why-we-use-it">3. Why we use it</h2>
     <p>To deliver your order, show your balance in game, answer support requests, handle refunds and payment disputes, and prevent fraud and abuse.</p>
 
-    <h2>4. Who sees it</h2>
+    <h2 id="who-sees-it">4. Who sees it</h2>
     <ul>
       <li><strong>Stripe</strong> processes the payment.</li>
       <li><strong>Our staff</strong> see your username, package and payment status in a private Discord channel.</li>
@@ -43,21 +89,50 @@
     </ul>
     <p>We do not sell your data and we do not use it for advertising. We only share it where the law requires it.</p>
 
-    <h2>5. How long we keep it</h2>
+    <h2 id="how-long-we-keep-it">5. How long we keep it</h2>
     <p>Order records are kept as long as needed for support, accounting and dispute handling, and then deleted. Game data is wiped at the end of each season as described in the Terms of Service.</p>
 
-    <h2>6. Your rights</h2>
+    <h2 id="your-rights">6. Your rights</h2>
     <p>If you live in the EU or EEA you can ask us to show, correct or delete the data we hold about you, and you can complain to your data protection authority. Email us from the address you used for the purchase, or tell us your Minecraft username. We may need to keep some records where the law requires it.</p>
 
-    <h2>7. Cookies</h2>
+    <h2 id="cookies">7. Cookies</h2>
     <p>This website does not use tracking or advertising cookies. Stripe may use cookies on its own checkout page.</p>
 
-    <h2>8. Contact</h2>
+    <h2 id="contact">8. Contact</h2>
     <p>Privacy questions: <a href="mailto:fallenmc.org@gmail.com">fallenmc.org@gmail.com</a></p>
-  </main>
+    </article>
+  </div>
+</main>
 
-  <footer><p><a href="index.html">Back to store</a> · <a href="tos.html">Terms of Service</a></p></footer>
-</div>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html"><img src="logo-winter-icon.png" alt="" width="38" height="38"><span>FallenMC</span></a>
+      <p>A seasonal survival server for Java and Bedrock.</p>
+    </div>
+    <div>
+      <h4>Store</h4>
+      <a href="index.html#packages">Packages</a><a href="index.html#spend">Shop guide</a><a href="index.html#faq">FAQ</a>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <a class="mail-link" href="#"></a><a class="discord-link if-discord" href="#">Discord</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="tos.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="wrap foot-legal">
+    <p>© <span class="year">2026</span> FallenMC. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
+
+<script src="config.js"></script>
+<script src="app.js" defer></script>
 <script src="winter.js" defer></script>
 </body>
 </html>

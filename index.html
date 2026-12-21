@@ -2,266 +2,377 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>FallenMC Store – Fallen Shards for FallenMC</title>
-  <meta name="description" content="Buy Fallen Shards for the FallenMC seasonal Minecraft server. Instant delivery after payment.">
-  <meta name="theme-color" content="#E0621A">
+  <meta name="description" content="Buy Fallen Shards for the FallenMC seasonal Minecraft server (Java and Bedrock). Ranks, plushies and custom enchants. Instant delivery after payment.">
+  <meta name="theme-color" content="#0b1530">
   <link rel="canonical" href="https://server-store-khaki.vercel.app/">
   <meta property="og:url" content="https://server-store-khaki.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="FallenMC Store">
-  <meta property="og:description" content="Fallen Shards for the FallenMC seasonal Minecraft server.">
+  <meta property="og:description" content="Fallen Shards, ranks, plushies and custom enchants for the FallenMC seasonal Minecraft server.">
   <meta property="og:image" content="https://server-store-khaki.vercel.app/logo-winter.png">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" href="logo-winter-icon.png">
+  <link rel="apple-touch-icon" href="logo-winter-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cinzel:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+  <script>/* pick the saved or system theme before anything is drawn */
+    (function(){var d=document.documentElement;try{var t=localStorage.getItem("fmc-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.dataset.theme=t;}catch(e){d.dataset.theme="dark";}
+      d.classList.add("js");setTimeout(function(){if(!window.FALLEN_READY)d.classList.remove("js");},4000);})();
+  </script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="winter.css">
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#packages">Skip to packages</a>
 
-  <header class="site-header stack">
-    <a class="brand" href="#top"><img src="logo-winter-icon.png" alt="" width="34" height="34">FallenMC</a>
-    <nav>
-      <a href="#packages">Packages</a>
-      <a href="#how">How it works</a>
-      <a href="#faq">FAQ</a>
-      <a href="tos.html">Terms</a>
-      <a href="privacy.html">Privacy</a>
-    </nav>
-  </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="shard-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD27A"/><stop offset=".45" stop-color="#FF8A2B"/><stop offset="1" stop-color="#C4400A"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-shard" viewBox="0 0 24 24"><path fill="url(#shard-g)" d="M12 1.5 18.6 8 15 22.5H9L5.4 8z"/><path fill="#fff" opacity=".35" d="M12 1.5 9 8h6z"/><path fill="none" stroke="#7A2A04" stroke-opacity=".45" stroke-width=".8" d="M5.4 8h13.2M9 8l3 14.5L15 8M12 1.5 9 8M12 1.5 15 8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-devices" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6M9 14v4"/><rect x="17" y="8" width="5" height="12" rx="1.2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M1.5 21v-1.5A4.5 4.5 0 0 1 6 15h6a4.5 4.5 0 0 1 4.5 4.5V21M16 3.3a4 4 0 0 1 0 7.4M22.5 21v-1.5a4.5 4.5 0 0 0-3.3-4.3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5z"/><circle cx="8.5" cy="11.5" r="1" fill="currentColor"/><circle cx="12.5" cy="11.5" r="1" fill="currentColor"/><circle cx="16.5" cy="11.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18 2 7l5.5 4L12 4l4.5 7L22 7l-1 11z"/><path d="M3 21h18" stroke-linecap="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="m12 6 1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 8.3l2-.3z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 7h14l1 14H4z"/><path d="M9 10V6a3 3 0 0 1 6 0v4" stroke-linecap="round"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4.5" rx="1"/><path d="M5 12.5V21h14v-8.5M12 8v13M12 8S10.5 3 7.8 3.6C5.4 4.1 6.4 8 12 8zm0 0s1.5-5 4.2-4.4C18.6 4.1 17.6 8 12 8z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2.5 12.5V2.5h10l8.1 8.1a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M12 5 9.8 3M12 5l2.2-2M12 19l-2.2 2M12 19l2.2 2M5.8 8.6l-2.4.6M5.8 8.6l-.7-2.4M18.2 15.4l2.4-.6M18.2 15.4l.7 2.4M5.8 15.4l-2.4-.6M5.8 15.4l-.7 2.4M18.2 8.6l2.4.6M18.2 8.6l.7-2.4"/></symbol>
+</svg>
 
-  <main id="top">
-    <section class="hero">
-      <div>
-        <p class="script">Welcome to FallenMC</p>
-        <h1>Fallen Shards</h1>
-        <p>Fallen Shards are the currency of FallenMC. Buy a package, type your Minecraft username at checkout, and spend them in the in-game <code>/shop</code> menu.</p>
-        <div class="join" id="join" aria-label="Server addresses"></div>
-        <p class="status" id="status" hidden></p>
-        <div class="ip-row">
-          <a class="btn" href="#packages">Choose a package</a>
-          <a class="btn ghost" id="discord-btn" href="#" hidden>Join our Discord</a>
-        </div>
-      </div>
-      <img class="logo-art" src="logo-winter.png" alt="FallenMC logo: a crowned letter F inside a leaf wreath, dusted with snow" width="340" height="340">
-    </section>
-
-    <section id="season" class="season" aria-labelledby="season-title">
-      <p class="eyebrow" id="season-label">Season ends in</p>
-      <h2 id="season-title">Season</h2>
-      <div class="clock" role="timer" aria-live="off">
-        <div><b id="cd-d">0</b><span>days</span></div>
-        <div><b id="cd-h">00</b><span>hours</span></div>
-        <div><b id="cd-m">00</b><span>minutes</span></div>
-        <div><b id="cd-s">00</b><span>seconds</span></div>
-      </div>
-      <div class="bar" aria-hidden="true"><i id="bar-fill"></i></div>
-      <div class="dates">
-        <span>Started<b id="date-start"></b></span>
-        <span>Ends<b id="date-end"></b></span>
-      </div>
-    </section>
-
-    <div class="notice" role="note">
-      <strong>Seasonal wipe:</strong> at the end of every season (about 3 to 5 months) shards and gameplay items are reset to zero. Only cosmetics carry over. All sales are final. Please read the <a href="tos.html">Terms of Service</a> before you buy.
-    </div>
-
-    <section id="packages">
-      <h2>Packages</h2>
-      <div class="packages" id="package-list"><!-- filled from the PACKAGES list below --></div>
-      <p class="wipe-hint" id="wipe-hint" hidden></p>
-    </section>
-
-    <section id="how">
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li><h3>Pick a package</h3>Press Buy on the package you want. You go to a secure Stripe checkout page.</li>
-        <li><h3>Enter your username</h3>Java: your exact username. Bedrock: your gamertag as shown in-game, with no dot in front. Then tick the box to accept the Terms.</li>
-        <li><h3>Get your shards</h3>After payment, shards are added to your account and you can open <code>/store</code> in-game.</li>
-      </ol>
-    </section>
-
-    <section id="faq">
-      <h2>Questions</h2>
-      <details><summary>What happens if I mistype my username?</summary><p>The shards go to the name you entered. Check it carefully before paying. Bedrock players do not need a dot or any prefix. If you made a mistake, contact us right away at the email in the footer.</p></details>
-      <details><summary>What carries over to the next season?</summary><p>Only cosmetics such as wearables and plushies. Shards, enchants, commands and power upgrades are wiped at the end of each season.</p></details>
-      <details><summary>Can I get a refund?</summary><p>No. Shards are delivered instantly, so all sales are final. See section 4 of the <a href="tos.html">Terms</a> for details.</p></details>
-      <details><summary>How do I pay?</summary><p>Payments are handled by Stripe. We never see or store your card details.</p></details>
-      <details><summary>How long does delivery take?</summary><p>Usually within a minute. If your shards have not arrived after 15 minutes, contact us with your username and payment receipt.</p></details>
-    </section>
-  </main>
-
-  <footer>
-    <p>FallenMC is not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
-    <p>Support: <a href="mailto:fallenmc.org@gmail.com">fallenmc.org@gmail.com</a> · <a href="tos.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a> · <a href="https://discord.gg/t4dGgcwYzq" rel="noopener">Discord</a></p>
-  </footer>
+<div class="sale-bar" id="sale-bar" hidden>
+  <div class="wrap sale-inner">
+    <svg class="ic"><use href="#i-tag"/></svg>
+    <p><b id="sale-name"></b> <span id="sale-text"></span> <span class="sale-ends">Ends in <b id="sale-left"></b></span></p>
+    <button class="sale-code" id="sale-code" type="button" hidden><span>Code</span><b></b><svg class="ic"><use href="#i-copy"/></svg></button>
+  </div>
 </div>
 
-<script>
-/* ==========================================================
-   EDIT HERE: server addresses, Discord and the season dates.
-   ========================================================== */
-const SERVERS = {
-  java:    { address: "168.119.88.183:7118" },
-  bedrock: { address: "168.119.88.183", port: "7119" }
-};
-const DISCORD_URL = "https://discord.gg/t4dGgcwYzq";   // empty = button hidden
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="FallenMC home"><img src="logo-winter-icon.png" alt="" width="38" height="38"><span>FallenMC</span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#play">Play</a>
+      <a href="#season">Season</a>
+      <a href="#packages">Packages</a>
+      <a href="#spend">Shop guide</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-tools">
+      <span class="live-pill" id="live-pill" hidden><i></i><span></span></span>
+      <button class="icon-btn" id="snow-btn" type="button" aria-label="Falling snow" aria-pressed="true" title="Snow on / off"><svg class="ic"><use href="#i-snow"/></svg></button>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch light or dark mode" title="Light / dark">
+        <svg class="ic ic-sun"><use href="#i-sun"/></svg><svg class="ic ic-moon"><use href="#i-moon"/></svg>
+      </button>
+      <a class="btn btn-sm header-cta" href="#packages">Get shards</a>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <svg class="ic ic-open"><use href="#i-menu"/></svg><svg class="ic ic-close"><use href="#i-x"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
 
-/* Season timer. Change the numbers, save, done.
-   "timezone" is the clock the dates are in (e.g. "UTC", "Europe/Berlin", "Europe/Sofia").
-   The countdown ends at the exact same moment for every visitor. */
-const SEASON = {
-  name: "Season 1",
-  timezone: "UTC",
-  start: { day: 1, month: 12, year: 2026, hour: 0, minute: 0 },
-  end:   { day: 1, month: 4,  year: 2027, hour: 0, minute: 0 }
-};
+<main id="top">
 
-/* ==========================================================
-   EDIT HERE: your packages and Stripe Payment Links.
-   - Paste each Stripe Payment Link into "link".
-   - While link is empty, the button shows "Coming soon".
-   - To add a package, copy one block and change it.
-   ========================================================== */
+  <!-- ============================== HERO ============================== -->
+  <section class="hero">
+    <canvas class="hero-fx" id="hero-fx" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="xmas-pill reveal" id="xmas-pill" hidden><svg class="ic"><use href="#i-snow"/></svg><span></span></p>
+        <p class="script reveal" id="hero-script">Happy holidays from FallenMC</p>
+        <h1 class="reveal"><span class="grad">Fallen</span> Shards</h1>
+        <p class="lead reveal">The currency of FallenMC. Pick a pack, enter your Minecraft name at checkout and spend your shards on ranks, plushies, custom enchants and perks with <code>/store</code> in game.</p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-lg" href="#packages"><svg class="ic"><use href="#i-bag"/></svg>Choose a package</a>
+          <a class="btn btn-lg ghost" href="#spend">What can I buy?</a>
+        </div>
+        <ul class="trust reveal">
+          <li><svg class="ic"><use href="#i-bolt"/></svg>Delivered in about a minute</li>
+          <li><svg class="ic"><use href="#i-lock"/></svg>Secure Stripe checkout</li>
+          <li><svg class="ic"><use href="#i-devices"/></svg>Java &amp; Bedrock</li>
+        </ul>
+      </div>
+      <div class="hero-art reveal">
+        <div class="logo-halo" aria-hidden="true"></div>
+        <img class="logo-art" src="logo-winter-hero.webp" alt="FallenMC logo covered in snow" width="420" height="420">
+      </div>
+    </div>
+  </section>
 
-const PACKAGES = [
-  // id = a short name the server uses; eur = price in euro; link = Stripe Payment Link (empty = "Coming soon")
-  { id: "ember",        name: "Ember",        shards: 10,  eur: 3.80,  note: "A small first top-up.",                           link: "https://buy.stripe.com/5kQdRbgNhcwkczgfz99bO02" },
-  { id: "blaze",        name: "Blaze",        shards: 20,  eur: 5.80,  note: "Save €1.80 compared to 2 × Ember.",              link: "https://buy.stripe.com/eVq6oJ9kP2VK0Qy72D9bO04" },
-  { id: "magma",        name: "Magma",        shards: 40,  eur: 10.80, note: "Save €0.80 compared to 2 × Blaze.",              link: "https://buy.stripe.com/bJedRbgNh2VK1UC2Mn9bO03" },
-  { id: "abyssal",      name: "Abyssal",      shards: 60,  eur: 13.80, note: "Save €2.80 compared to Magma + Blaze.",          link: "https://buy.stripe.com/6oUdRb40v2VK1UC86H9bO01", tag: "Popular" },
-  { id: "fallenknight", name: "FallenKnight", shards: 100, eur: 18.80, note: "Save €5.80 compared to Abyssal + Magma.",        link: "https://buy.stripe.com/9B63cx7cHaocbvccmX9bO00", tag: "Best value", featured: true },
-  { id: "test",         name: "Test",         shards: 1,   eur: 0.50,  note: "Temporary test pack. Remove after testing.",     link: "https://buy.stripe.com/eVq4gBgNhgMA1UCev59bO05" }
-];
+  <!-- ============================== PLAY ============================== -->
+  <section class="section play" id="play" aria-labelledby="play-title">
+    <div class="wrap play-grid">
+      <div class="card join-card reveal">
+        <div class="card-head">
+          <h2 id="play-title">Join the server</h2>
+          <p class="status" id="status" hidden></p>
+        </div>
+        <p class="motd" id="motd" hidden></p>
+        <div class="tabs" role="tablist" aria-label="Edition">
+          <button role="tab" id="tab-java" aria-controls="panel-java" aria-selected="true" type="button">Java Edition</button>
+          <button role="tab" id="tab-bedrock" aria-controls="panel-bedrock" aria-selected="false" type="button" tabindex="-1">Bedrock Edition</button>
+          <span class="tab-ink" aria-hidden="true"></span>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-java" aria-labelledby="tab-java">
+          <div class="addr-rows" id="java-rows"></div>
+          <ol class="mini-steps">
+            <li>Open <b>Multiplayer</b> and press <b>Add Server</b>.</li>
+            <li>Paste the address above and press <b>Done</b>.</li>
+            <li>Join. Version <b id="ver-java">26.3</b> or newer.</li>
+          </ol>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-bedrock" aria-labelledby="tab-bedrock" hidden>
+          <div class="addr-rows" id="bedrock-rows"></div>
+          <ol class="mini-steps">
+            <li>Open <b>Play</b>, then the <b>Servers</b> tab, and press <b>Add Server</b>.</li>
+            <li>Enter the address and the port above, any name, and <b>Save</b>.</li>
+            <li>Join. Phone, tablet and PC work directly. On Xbox, PlayStation or Switch ask in Discord how to join.</li>
+          </ol>
+        </div>
+      </div>
 
-const list = document.getElementById("package-list");
-PACKAGES.forEach(p => {
-  const card = document.createElement("article");
-  card.className = "pkg" + (p.featured ? " featured" : "");
-  const ready = p.link && p.link.startsWith("https://");
-  card.innerHTML =
-    (p.tag ? '<span class="tag"></span>' : "") +
-    '<h3></h3><div class="amount"></div><div class="price"></div><div class="per"></div><p></p>' +
-    '<a class="btn"></a>';
-  if (p.tag) card.querySelector(".tag").textContent = p.tag;
-  card.querySelector("h3").textContent = p.name;
-  const priceText = "€" + p.eur.toFixed(2);
-  const amt = card.querySelector(".amount");
-  const n = document.createElement("span"); n.className = "n"; n.textContent = p.shards;
-  const u = document.createElement("span"); u.className = "u"; u.textContent = "Fallen Shards";
-  amt.append(n, u);
-  card.querySelector(".price").textContent = priceText;
-  card.querySelector(".per").textContent = "€" + (p.eur / p.shards).toFixed(2) + " per shard";
-  card.querySelector("p").textContent = p.note;
-  const btn = card.querySelector(".btn");
-  if (ready) {
-    btn.href = p.link; btn.textContent = "Buy for " + priceText;
-    btn.rel = "noopener";
-  } else {
-    btn.href = "#packages"; btn.textContent = "Coming soon";
-    btn.setAttribute("aria-disabled", "true");
-  }
-  list.appendChild(card);
-});
+      <div class="card discord-card reveal" id="discord-card" hidden>
+        <div class="discord-top">
+          <span class="disc-ic"><svg class="ic"><use href="#i-chat"/></svg></span>
+          <div>
+            <h3>Join our Discord</h3>
+            <p class="disc-count" id="disc-count">Season news, events and support.</p>
+          </div>
+        </div>
+        <ul class="disc-points">
+          <li>Wipe and season dates first</li>
+          <li>Giveaways and events</li>
+          <li>Help with orders and joining</li>
+        </ul>
+        <a class="btn" id="discord-btn" href="#" rel="noopener" target="_blank">Open Discord <svg class="ic"><use href="#i-ext"/></svg></a>
+      </div>
+    </div>
+  </section>
 
+  <!-- ============================== SEASON ============================== -->
+  <section class="section" id="season" aria-labelledby="season-title">
+    <div class="wrap">
+      <div class="season reveal">
+        <div class="season-glow" aria-hidden="true"></div>
+        <p class="eyebrow" id="season-label">Season ends in</p>
+        <h2 id="season-title">Season 1</h2>
+        <div class="clock" role="timer" aria-live="off">
+          <div class="unit"><b id="cd-d">0</b><span>days</span></div>
+          <div class="unit"><b id="cd-h">00</b><span>hours</span></div>
+          <div class="unit"><b id="cd-m">00</b><span>minutes</span></div>
+          <div class="unit"><b id="cd-s">00</b><span>seconds</span></div>
+        </div>
+        <div class="bar" aria-hidden="true"><i id="bar-fill"></i><em id="bar-pct"></em></div>
+        <div class="dates">
+          <span>Started<b id="date-start"></b></span>
+          <span>Ends<b id="date-end"></b><small id="date-end-utc"></small></span>
+        </div>
+        <div class="cal-row" id="cal-row">
+          <span><svg class="ic"><use href="#i-cal"/></svg>Get a reminder</span>
+          <a class="chip" id="cal-google" href="#" target="_blank" rel="noopener">Google Calendar</a>
+          <button class="chip" id="cal-ics" type="button">Apple / Outlook (.ics)</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-/* ---------- copy buttons ---------- */
-function copyText(text, btn) {
-  const done = () => { const old = btn.dataset.label; btn.textContent = "Copied ✓"; setTimeout(() => btn.textContent = old, 1800); };
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
-  } else fallbackCopy(text, done);
-}
-function fallbackCopy(text, done) {
-  const t = document.createElement("textarea");
-  t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
-  document.body.appendChild(t); t.select();
-  try { document.execCommand("copy"); done(); } catch (e) {}
-  t.remove();
-}
-const join = document.getElementById("join");
-[
-  ["Java · IP", SERVERS.java.address],
-  ["Bedrock · IP", SERVERS.bedrock.address],
-  ["Bedrock · Port", SERVERS.bedrock.port]
-].forEach(([label, value]) => {
-  const row = document.createElement("div"); row.className = "join-row";
-  row.innerHTML = '<span class="join-label"></span><code></code><button class="btn ghost" type="button">Copy</button>';
-  row.querySelector(".join-label").textContent = label;
-  row.querySelector("code").textContent = value;
-  const b = row.querySelector("button");
-  b.dataset.label = "Copy"; b.setAttribute("aria-label", "Copy " + label);
-  b.addEventListener("click", () => copyText(value, b));
-  join.appendChild(row);
-});
+  <!-- ============================== PACKAGES ============================== -->
+  <section class="section" id="packages" aria-labelledby="packages-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Fallen Shards</p>
+        <h2 id="packages-title">Packages</h2>
+        <p>Bigger packs give you more shards per euro. Every pack is a one-time payment, there is no subscription on your card.</p>
+      </div>
+      <div class="notice reveal" role="note">
+        <svg class="ic"><use href="#i-clock"/></svg>
+        <p><strong>Seasonal wipe:</strong> at the end of every season (about 3 to 5 months) shards and gameplay items are reset to zero. Only cosmetics such as plushies carry over. All sales are final, please read the <a href="tos.html">Terms of Service</a> before you buy.<span id="wipe-hint"></span></p>
+      </div>
+      <div class="packages" id="package-list"></div>
+      <p class="pay-note reveal"><svg class="ic"><use href="#i-lock"/></svg>Payments are handled by Stripe. We never see your card details.</p>
+    </div>
+  </section>
 
-const discord = document.getElementById("discord-btn");
-if (DISCORD_URL.startsWith("https://")) { discord.href = DISCORD_URL; discord.hidden = false; discord.rel = "noopener"; }
+  <!-- ============================== SPEND ============================== -->
+  <section class="section spend" id="spend" aria-labelledby="spend-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Shop guide</p>
+        <h2 id="spend-title">Spend your shards</h2>
+        <p>Everything below is bought in game with <code>/store</code>. Press <b>+</b> on anything you want and the planner tells you the cheapest packs for it.</p>
+      </div>
+      <div class="tabs cat-tabs reveal" role="tablist" aria-label="Shop categories">
+        <button role="tab" id="ct-ranks" aria-controls="cp-ranks" aria-selected="true" type="button"><svg class="ic"><use href="#i-crown"/></svg>Ranks</button>
+        <button role="tab" id="ct-plushies" aria-controls="cp-plushies" aria-selected="false" type="button" tabindex="-1"><svg class="ic"><use href="#i-heart"/></svg>Plushies</button>
+        <button role="tab" id="ct-enchants" aria-controls="cp-enchants" aria-selected="false" type="button" tabindex="-1"><svg class="ic"><use href="#i-book"/></svg>Enchants</button>
+        <button role="tab" id="ct-perks" aria-controls="cp-perks" aria-selected="false" type="button" tabindex="-1"><svg class="ic"><use href="#i-term"/></svg>Commands</button>
+        <span class="tab-ink" aria-hidden="true"></span>
+      </div>
+      <div class="cat-panel" role="tabpanel" id="cp-ranks" aria-labelledby="ct-ranks">
+        <p class="panel-note">Ranks last until the season ends. Each rank includes everything below it, and upgrading later only costs the difference.</p>
+        <div class="ranks" id="rank-list"></div>
+      </div>
+      <div class="cat-panel" role="tabpanel" id="cp-plushies" aria-labelledby="ct-plushies" hidden>
+        <p class="panel-note">Place them, or wear them with <code>/hat</code>. Plushies are cosmetics, so they stay with you into the next season. Some only come with a rank.</p>
+        <div class="plush-grid" id="plush-list"></div>
+      </div>
+      <div class="cat-panel" role="tabpanel" id="cp-enchants" aria-labelledby="ct-enchants" hidden>
+        <p class="panel-note">You get an enchanted book. Hold it and use it on the item to apply the enchant.</p>
+        <div class="ench-grid" id="ench-list"></div>
+      </div>
+      <div class="cat-panel" role="tabpanel" id="cp-perks" aria-labelledby="ct-perks" hidden>
+        <p class="panel-note">Commands you keep for the rest of the season.</p>
+        <div class="perk-grid" id="perk-list"></div>
+      </div>
+    </div>
+  </section>
 
-/* ---------- live server status (hides itself if the lookup fails) ---------- */
-fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(SERVERS.java.address))
-  .then(r => r.json())
-  .then(d => {
-    const el = document.getElementById("status");
-    el.hidden = false;
-    if (d && d.online) {
-      el.className = "status on";
-      el.textContent = "Online" + (d.players && d.players.max ? " · " + d.players.online + "/" + d.players.max + " players" : "");
-    } else { el.className = "status off"; el.textContent = "Offline right now"; }
-  }).catch(() => {});
+  <!-- ============================== HOW ============================== -->
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Three steps</p>
+        <h2 id="how-title">How it works</h2>
+      </div>
+      <ol class="steps">
+        <li class="reveal"><span class="step-n">1</span><h3>Pick a package</h3><p>Press Buy. A secure Stripe checkout page opens.</p></li>
+        <li class="reveal"><span class="step-n">2</span><h3>Enter your name</h3><p>Java: your exact username. Bedrock: your gamertag as shown in game, without a dot in front. Tick the box to accept the Terms.</p></li>
+        <li class="reveal"><span class="step-n">3</span><h3>Spend your shards</h3><p>Shards arrive in about a minute. Open <code>/store</code> in game and pick what you want.</p></li>
+      </ol>
+    </div>
+  </section>
 
-/* ---------- season countdown ---------- */
-function zonedToUtc(p, tz) {
-  const guess = Date.UTC(p.year, p.month - 1, p.day, p.hour || 0, p.minute || 0);
-  const offset = t => {
-    const o = {};
-    new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" })
-      .formatToParts(new Date(t)).forEach(x => o[x.type] = +x.value);
-    return Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute, o.second) - t;
-  };
-  let t = guess - offset(guess);
-  return guess - offset(t);
-}
-let tz = SEASON.timezone;
-try { new Intl.DateTimeFormat("en", { timeZone: tz }); } catch (e) { tz = "UTC"; }
-const startMs = zonedToUtc(SEASON.start, tz), endMs = zonedToUtc(SEASON.end, tz);
-const fmt = ms => new Date(ms).toLocaleString("en-GB", { timeZone: tz, day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " (" + tz + ")";
-const $ = id => document.getElementById(id);
-const pad = n => String(n).padStart(2, "0");
+  <!-- ============================== FAQ ============================== -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Questions</p>
+        <h2 id="faq-title">FAQ</h2>
+        <p>Something else? <span class="if-discord">Ask in <a class="discord-link" href="#">Discord</a> or email</span><span class="no-discord" hidden>Email us at</span> <a class="mail-link" href="#"></a>.</p>
+      </div>
+      <div class="faq">
+        <details class="reveal"><summary>What happens if I mistype my username?</summary><div><p>The shards go to the name you entered, so check it carefully before paying. Bedrock players do not need a dot or any prefix. If you made a mistake, contact us right away.</p></div></details>
+        <details class="reveal"><summary>How long does delivery take?</summary><div><p>Usually within a minute, even when you are offline (you get them when you join). If nothing has arrived after 15 minutes, contact us with your username and payment receipt.</p></div></details>
+        <details class="reveal"><summary>Where do I spend my shards?</summary><div><p>In game, type <code>/store</code>. It shows ranks, plushies, custom enchants and command perks with their prices. <code>/storeinfo</code> explains every item.</p></div></details>
+        <details class="reveal"><summary>What carries over to the next season?</summary><div><p>Only cosmetics such as wearables and plushies. Shards, ranks, enchants, commands and power upgrades are wiped at the end of each season.</p></div></details>
+        <details class="reveal"><summary>I already have a rank. Can I upgrade?</summary><div><p>Yes. Buy the higher rank in <code>/store</code> and you only pay the difference. You also get every item of the new rank you did not have yet.</p></div></details>
+        <details class="reveal"><summary>Can I play on Bedrock?</summary><div><p>Yes. Java and Bedrock players play together. See the Bedrock tab under <a href="#play">Join the server</a> for the address and port.</p></div></details>
+        <details class="reveal"><summary>Can I get a refund?</summary><div><p>No. Shards are delivered instantly, so all sales are final. See section 4 of the <a href="tos.html">Terms</a> for details.</p></div></details>
+        <details class="reveal"><summary>How do I pay?</summary><div><p>With a card or any other method Stripe shows on the checkout page. Stripe handles the payment and we never see or store your card details.</p></div></details>
+      </div>
+    </div>
+  </section>
 
-if (!(endMs > startMs)) {
-  $("season").hidden = true; console.error("SEASON: the end date must be after the start date.");
-} else {
-  $("season-title").textContent = SEASON.name;
-  $("date-start").textContent = fmt(startMs);
-  $("date-end").textContent = fmt(endMs);
-  const tick = () => {
-    const now = Date.now();
-    let target = endMs, label = SEASON.name + " ends in", pct = 100;
-    if (now < startMs) { target = startMs; label = SEASON.name + " starts in"; pct = 0; }
-    else if (now < endMs) { pct = (now - startMs) / (endMs - startMs) * 100; }
-    else { label = SEASON.name + " has ended. The next season is coming soon"; }
-    const diff = Math.max(0, target - now), s = Math.floor(diff / 1000);
-    $("season-label").textContent = label;
-    $("cd-d").textContent = Math.floor(s / 86400);
-    $("cd-h").textContent = pad(Math.floor(s % 86400 / 3600));
-    $("cd-m").textContent = pad(Math.floor(s % 3600 / 60));
-    $("cd-s").textContent = pad(s % 60);
-    $("bar-fill").style.width = pct.toFixed(2) + "%";
-    const hint = $("wipe-hint");
-    if (now < endMs) {
-      const days = Math.ceil((endMs - now) / 86400000);
-      hint.textContent = "Heads up: Fallen Shards and gameplay items are wiped when the season ends, in " + days + (days === 1 ? " day." : " days.");
-      hint.hidden = false;
-    } else hint.hidden = true;
-  };
-  tick(); setInterval(tick, 1000);
-}
-</script>
+  <!-- ============================== FINAL CTA ============================== -->
+  <section class="section final">
+    <div class="wrap">
+      <div class="final-card reveal">
+        <h2>Ready to rise?</h2>
+        <p>Grab your shards before the season runs out.</p>
+        <div class="hero-cta">
+          <a class="btn btn-lg" href="#packages"><svg class="ic"><use href="#i-bag"/></svg>Get Fallen Shards</a>
+          <button class="btn btn-lg ghost copy-ip" type="button"><svg class="ic"><use href="#i-copy"/></svg><span>Copy server IP</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="foot-brand">
+      <a class="brand" href="#top"><img src="logo-winter-icon.png" alt="" width="38" height="38"><span>FallenMC</span></a>
+      <p>A seasonal survival server for Java and Bedrock.</p>
+    </div>
+    <div>
+      <h4>Store</h4>
+      <a href="#packages">Packages</a><a href="#spend">Shop guide</a><a href="#faq">FAQ</a>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <a class="mail-link" href="#"></a><a class="discord-link if-discord" href="#">Discord</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="tos.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="wrap foot-legal">
+    <p>© <span class="year">2026</span> FallenMC. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+  </div>
+</footer>
+
+<!-- planner -->
+<button class="planner-fab" id="planner-fab" type="button" hidden aria-controls="planner">
+  <svg class="ic"><use href="#i-bag"/></svg><span id="fab-text">Planner</span><b id="fab-count">0</b>
+</button>
+<div class="drawer-scrim" id="scrim" hidden></div>
+<aside class="planner" id="planner" aria-labelledby="planner-title" hidden>
+  <div class="planner-head">
+    <h3 id="planner-title">Shard planner</h3>
+    <button class="icon-btn" id="planner-close" type="button" aria-label="Close planner"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="planner-body">
+    <ul class="plan-items" id="plan-items"></ul>
+    <label class="have"><span>Shards you already have</span><input id="plan-have" type="number" min="0" max="100000" inputmode="numeric" value="0"></label>
+    <div class="plan-sum">
+      <div><span>You need</span><b id="plan-need">0</b></div>
+      <div class="plan-best" id="plan-best"></div>
+    </div>
+    <div class="plan-packs" id="plan-packs"></div>
+    <p class="plan-note">Each pack is its own checkout. Shards add up in your balance. Prices in game can change, check <code>/store</code>.</p>
+    <button class="text-btn" id="plan-clear" type="button">Clear planner</button>
+  </div>
+</aside>
+
+<!-- before-you-pay check -->
+<dialog class="modal" id="checkout-modal" aria-labelledby="co-title">
+  <form method="dialog" class="modal-card">
+    <button class="icon-btn modal-x" value="cancel" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="co-pack">
+      <svg class="ic co-shard"><use href="#i-shard"/></svg>
+      <div><h3 id="co-title"></h3><p id="co-sub"></p></div>
+    </div>
+    <ul class="co-list">
+      <li><svg class="ic"><use href="#i-check"/></svg><span><b>Java:</b> your exact username. <b>Bedrock:</b> your gamertag, no dot in front.</span></li>
+      <li><svg class="ic"><use href="#i-check"/></svg><span id="co-wipe">Shards are wiped when the season ends.</span></li>
+      <li><svg class="ic"><use href="#i-check"/></svg><span>All sales are final (<a href="tos.html" target="_blank">Terms</a>).</span></li>
+    </ul>
+    <p class="co-code" id="co-code" hidden></p>
+    <a class="btn btn-lg co-go" id="co-go" href="#"><svg class="ic"><use href="#i-lock"/></svg>Continue to secure checkout</a>
+    <label class="co-skip"><input type="checkbox" id="co-skip"> Don't show this again</label>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
+
+<script src="config.js"></script>
+<script src="app.js" defer></script>
 <script src="winter.js" defer></script>
 </body>
 </html>
