@@ -220,7 +220,7 @@
   const S = C.SERVER || {};
   const host = S.host || "";
   const javaPort = +S.javaPort || 25565;
-  const javaAddr = host + (javaPort !== 25565 ? ":" + javaPort : "");
+  const javaAddr = host + (S.javaShowPort !== false && javaPort !== 25565 ? ":" + javaPort : "");
   const bedPort = String(S.bedrockPort || 19132);
 
   run("addresses", () => {
@@ -430,8 +430,9 @@
   let saleOn = saleActive(Date.now());
   const salePrice = eur => saleOn ? Math.round(eur * (100 - pctOff)) / 100 : eur;
   const PKGS = (C.PACKAGES || []).filter(p => p && p.shards > 0 && p.eur > 0);
-  const BUYABLE = PKGS.some(p => p.link) ? PKGS.filter(p => p.link) : PKGS;
-  const basePer = PKGS.length ? Math.max(...PKGS.map(p => p.eur / p.shards)) : 0;
+  const REAL = PKGS.filter(p => !p.test);
+  const BUYABLE = REAL.some(p => p.link) ? REAL.filter(p => p.link) : REAL;
+  const basePer = REAL.length ? Math.max(...REAL.map(p => p.eur / p.shards)) : 0;
 
   function checkoutUrl(p) {
     if (!p.link) return "";
@@ -460,10 +461,10 @@
     list.replaceChildren();
     PKGS.forEach((p, i) => {
       const price = salePrice(p.eur);
-      const save = Math.round((1 - (p.eur / p.shards) / basePer) * 100);
+      const save = p.test ? 0 : Math.round((1 - (p.eur / p.shards) / basePer) * 100);
       // a little fan of crystals: more crystals for bigger packs, the middle one on top
       const fan = h("div", { class: "pkg-shards", "aria-hidden": "true" });
-      const n = Math.min(5, i + 1), offs = [];
+      const n = p.test ? 1 : Math.min(5, i + 1), offs = [];
       for (let k = 0; k < n; k++) offs.push(k - (n - 1) / 2);
       offs.sort((a, b) => Math.abs(b) - Math.abs(a)).forEach(o => {
         const ic = icon("shard");
@@ -475,7 +476,7 @@
         ? h("div", { class: "pkg-price" }, h("s", { text: money(p.eur) }), h("b", { text: money(price) }), h("span", { class: "off", text: "-" + pctOff + "%" }))
         : h("div", { class: "pkg-price" }, h("b", { text: money(p.eur) }));
       const per = h("p", { class: "pkg-per" }, money(price / p.shards) + " per shard",
-        save >= 5 ? h("span", { class: "save", title: "Per shard, compared with the " + PKGS[0].name + " pack", text: "Save " + save + "%" }) : null);
+        save >= 5 ? h("span", { class: "save", title: "Per shard, compared with the " + (REAL[0] || PKGS[0]).name + " pack", text: "Save " + save + "%" }) : null);
       const note = saleOn
         ? h("p", { class: "pkg-note" }, "You save ", h("b", { text: money(p.eur - price) }), SALE.code ? " with code " + SALE.code : "", ".")
         : h("p", { class: "pkg-note", text: p.note || "" });

@@ -508,6 +508,11 @@ body.menu-open .menu-btn .ic-close { display: block; }
 @media (max-width: 1160px) { .packages { grid-template-columns: repeat(6, 1fr); } .pkg { grid-column: span 2; } .pkg:nth-child(4) { grid-column: 2 / span 2; } }
 @media (max-width: 760px) { .packages { grid-template-columns: repeat(2, 1fr); } .pkg, .pkg:nth-child(4) { grid-column: auto; } .pkg.featured { grid-column: 1 / -1; } }
 @media (max-width: 440px) { .packages { grid-template-columns: 1fr; } }
+/* six packs (for example with a test pack): 3 + 3 instead of 5 + 1 */
+@media (min-width: 761px) {
+  .packages:has(> .pkg:nth-child(6)) { grid-template-columns: repeat(3, 1fr); }
+  .packages:has(> .pkg:nth-child(6)) .pkg, .packages:has(> .pkg:nth-child(6)) .pkg:nth-child(4) { grid-column: auto; }
+}
 
 .pkg {
   --edge: var(--line);
